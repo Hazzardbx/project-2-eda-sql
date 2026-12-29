@@ -32,7 +32,7 @@ Currency: all monetary values are in Brazilian Real (R$).
 |---|---|---|
 | Q1 | Distribution of order prices | SQL + Power BI (Overview) |
 | Q2 | Most popular product categories | SQL + Power BI (Overview) |
-| Q3 | Order volume by day of week | Power BI (Orders & Payments) |
+| Q3 | Order volume by day of week | SQL + Power BI (Orders & Payments) |
 | Q4 | Most common payment method | Power BI (Orders & Payments) |
 | Q5 | Product weight vs shipping cost | Power BI (Orders & Payments) |
 | Q6 | Spend vs review score | Power BI (Orders & Payments) |
