@@ -41,25 +41,16 @@ Currency: all monetary values are in Brazilian Real (R$).
 | Q9 | Cities with highest average spend | Power BI (Orders & Payments) |
 | Q10 | Estimated vs actual delivery date | Power BI (Delivery Performance) |
 
-**Screenshots** (full set of all 10 questions in `screenshots/PowerBI/`):
+**Screenshots** (per-visual crops for all 10 questions also available in `screenshots/PowerBI/`):
 
 **Overview**
-<p>
-<img src="screenshots/PowerBI/q1_price_distribution_powerbi.png" width="400"/>
-<img src="screenshots/PowerBI/q7_revenue_by_state_powerbi.png" width="400"/>
-</p>
+![Overview page](screenshots/PowerBI/page1_overview_powerbi.png)
 
 **Orders & Payments**
-<p>
-<img src="screenshots/PowerBI/q3_order_volume_by_weekday_powerbi.png" width="400"/>
-<img src="screenshots/PowerBI/q4_most_used_payment_method_powerbi.png" width="400"/>
-</p>
+![Orders & Payments page](screenshots/PowerBI/page2_orders_payments_powerbi.png)
 
 **Delivery Performance**
-<p>
-<img src="screenshots/PowerBI/q10_delivery_delay_by_state_powerbi.png" width="400"/>
-<img src="screenshots/PowerBI/delivery_delay_map_by_state_powerbi.png" width="400"/>
-</p>
+![Delivery Performance page](screenshots/PowerBI/page3_delivery_performance_powerbi.png)
 
 CSV exports used to build the model (`export_tables_to_csv_powerbi.ipynb`) are gitignored under `csv_powerbi/` since they're regenerable from `olist.db`.
 
