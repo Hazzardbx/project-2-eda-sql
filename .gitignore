@@ -1,1 +1,4 @@
 *.db
+csv_powerbi/
+.ipynb_checkpoints/
+desktop.ini

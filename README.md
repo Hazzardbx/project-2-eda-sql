@@ -18,6 +18,31 @@ Credit card is the dominant payment method by a large margin (~75% of orders).
 Most orders happen on weekdays, with Saturday being the lowest volume day.
 
 
+## Power BI Dashboard
+
+Currency: all monetary values are in Brazilian Real (R$).
+
+`olist_dashboard.pbix` — 3 pages, covering all 10 business questions:
+
+- **Overview** — Total Revenue (card), Distribution of Order Prices (Q1), Most Popular Product Categories by Volume (Q2), Revenue Trend Over Time, Total Revenue by Customer State (Q7), Avg Delivery Days by Customer State (Q8)
+- **Orders & Payments** — Order Volume by Day of the Week (Q3), Most Common Payment Methods (Q4), Payment Value vs Average Review Score (Q6), Product Weight vs Shipping Cost (Q5), Average Spend per Customer by City, min. 20 customers (Q9), Customer Count by City
+- **Delivery Performance** — Delivery Performance vs Estimate by State (Q10)
+
+| # | Question | Answered in |
+|---|---|---|
+| Q1 | Distribution of order prices | SQL + Power BI (Overview) |
+| Q2 | Most popular product categories | SQL + Power BI (Overview) |
+| Q3 | Order volume by day of week | Power BI (Orders & Payments) |
+| Q4 | Most common payment method | Power BI (Orders & Payments) |
+| Q5 | Product weight vs shipping cost | Power BI (Orders & Payments) |
+| Q6 | Spend vs review score | Power BI (Orders & Payments) |
+| Q7 | Total revenue per state | SQL + Power BI (Overview) |
+| Q8 | Average delivery time per state | SQL + Power BI (Overview) |
+| Q9 | Cities with highest average spend | Power BI (Orders & Payments) |
+| Q10 | Estimated vs actual delivery date | Power BI (Delivery Performance) |
+
+Screenshots of each page/visual are in `screenshots/PowerBI/`. CSV exports used to build the model (`export_tables_to_csv_powerbi.ipynb`) are gitignored under `csv_powerbi/` since they're regenerable from `olist.db`.
+
 Data Structure
 
 <img width="1200" alt="Data Structure" src="https://github.com/user-attachments/assets/78604699-5be6-417c-a61c-b0e4d74191b8" />
@@ -34,10 +59,14 @@ Data Structure
 ## Repository Structure
 
 ```
-├── olist_analysys.ipynb      # Main notebook
-├── olist_sql.sql             # All 10 business queries, commented
-├── olist_presentation_v2.pptx  # Project presentation slides
-├── screenshots/              # Chart exports used in presentation
+├── olist_analysys.ipynb                 # Main notebook (EDA + SQLite load)
+├── olist_sql.sql                        # All 10 business queries, commented
+├── olist_dashboard.pbix                 # Power BI dashboard (3 pages, Q1-Q10)
+├── export_tables_to_csv_powerbi.ipynb   # Exports olist.db tables to CSV for Power BI
+├── olist_presentation_v2.pptx           # Project presentation slides
+├── screenshots/                         # Chart exports (Python + Power BI)
+│   └── PowerBI/                         # Power BI page/visual screenshots
+├── csv_powerbi/                         # Power BI CSV source (gitignored, regenerable)
 └── .gitignore
 ```
 How to Run
