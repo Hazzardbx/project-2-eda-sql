@@ -18,6 +18,22 @@ GROUP BY category
 ORDER BY total_orders DESC
 LIMIT 10;
 
+-- Q3: Order volume by day of the week
+SELECT 
+    CASE CAST(strftime('%w', order_purchase_timestamp) AS INTEGER)
+        WHEN 0 THEN 'Sunday'
+        WHEN 1 THEN 'Monday'
+        WHEN 2 THEN 'Tuesday'
+        WHEN 3 THEN 'Wednesday'
+        WHEN 4 THEN 'Thursday'
+        WHEN 5 THEN 'Friday'
+        WHEN 6 THEN 'Saturday'
+    END AS day_of_week,
+    COUNT(*) AS total_orders
+FROM orders
+GROUP BY strftime('%w', order_purchase_timestamp)
+ORDER BY strftime('%w', order_purchase_timestamp);
+
 -- Q4: Most common payment method used by customers
 
 
