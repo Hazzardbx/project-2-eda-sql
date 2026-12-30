@@ -1,21 +1,33 @@
-Olist Brazilian E-Commerce — EDA + SQL Analysis
+# Olist Brazilian E-Commerce — EDA + SQL Analysis
 Exploratory data analysis and SQL querying of the Olist Brazilian E-Commerce dataset from Kaggle.
 Project 2 — Ironhack Data Science & ML Bootcamp (2026)
 
-Overview
+## Overview
 The Olist dataset contains 100,000+ real orders placed between 2016 and 2018 across multiple Brazilian marketplaces. It spans 8 relational tables covering orders, customers, products, sellers, payments, reviews, and geolocation.
 This project combines Python for data cleaning and visualization with SQLite for business querying.
 
-Business Questions
-#QuestionTypeQ1What is the distribution of order prices?UnivariateQ2What are the most popular product categories?UnivariateQ3What is the order volume by day of week?UnivariateQ4What is the most common payment method?UnivariateQ5Is there a correlation between product weight and shipping cost?BivariateQ6Do customers who spend more give higher or lower review scores?BivariateQ7What is the total revenue generated per Brazilian state?BivariateQ8What is the average delivery time per state?BivariateQ9Which cities have the highest average spending per customer?BivariateQ10What is the average difference between estimated and actual delivery date?Bivariate
+## Business Questions
 
-Key Findings
+| # | Question | Type |
+|---|---|---|
+| Q1 | What is the distribution of order prices? | Univariate |
+| Q2 | What are the most popular product categories? | Univariate |
+| Q3 | What is the order volume by day of week? | Univariate |
+| Q4 | What is the most common payment method? | Univariate |
+| Q5 | Is there a correlation between product weight and shipping cost? | Bivariate |
+| Q6 | Do customers who spend more give higher or lower review scores? | Bivariate |
+| Q7 | What is the total revenue generated per Brazilian state? | Bivariate |
+| Q8 | What is the average delivery time per state? | Bivariate |
+| Q9 | Which cities have the highest average spending per customer? | Bivariate |
+| Q10 | What is the average difference between estimated and actual delivery date? | Bivariate |
 
-Customers who gave 1-star reviews spent more on average than those who gave 5 stars — higher spend correlates with higher expectations, not higher satisfaction.
-Deliveries arrived earlier than estimated in every single state — Olist was consistently under-promising and over-delivering on logistics.
-São Paulo dominates revenue, accounting for roughly 3x the second-highest state (RJ).
-Credit card is the dominant payment method by a large margin (~75% of orders).
-Most orders happen on weekdays, with Saturday being the lowest volume day.
+## Key Findings
+
+- Customers who gave 1-star reviews spent more on average than those who gave 5 stars — higher spend correlates with higher expectations, not higher satisfaction.
+- Deliveries arrived earlier than estimated in every single state — Olist was consistently under-promising and over-delivering on logistics.
+- São Paulo dominates revenue, accounting for roughly 3x the second-highest state (RJ).
+- Credit card is the dominant payment method by a large margin (~75% of orders).
+- Most orders happen on weekdays, with Saturday being the lowest volume day.
 
 
 ## Power BI Dashboard
@@ -43,18 +55,18 @@ Currency: all monetary values are in Brazilian Real (R$).
 
 **Screenshots** (per-visual crops for all 10 questions also available in `screenshots/PowerBI/`):
 
-**Overview**
+### Overview
 ![Overview page](screenshots/PowerBI/page1_overview_powerbi.png)
 
-**Orders & Payments**
+### Orders & Payments
 ![Orders & Payments page](screenshots/PowerBI/page2_orders_payments_powerbi.png)
 
-**Delivery Performance**
+### Delivery Performance
 ![Delivery Performance page](screenshots/PowerBI/page3_delivery_performance_powerbi.png)
 
 CSV exports used to build the model (`export_tables_to_csv_powerbi.ipynb`) are gitignored under `csv_powerbi/` since they're regenerable from `olist.db`.
 
-Data Structure
+## Data Structure
 
 <img width="1200" alt="Data Structure" src="https://github.com/user-attachments/assets/78604699-5be6-417c-a61c-b0e4d74191b8" />
 
@@ -80,9 +92,9 @@ Data Structure
 ├── csv_powerbi/                         # Power BI CSV source (gitignored, regenerable)
 └── .gitignore
 ```
-How to Run
+## How to Run
 
-Download the Olist dataset from Kaggle and place the CSV files in the project root.
-Open olist_analysys.ipynb in Jupyter Notebook.
-Run all cells — the notebook loads the CSVs, performs EDA, and loads the data into a local SQLite database.
-The SQL queries in olist_sql.sql can be run against the generated .db file.
+1. Download the Olist dataset from Kaggle and place the CSV files in the project root.
+2. Open `olist_analysys.ipynb` in Jupyter Notebook.
+3. Run all cells — the notebook loads the CSVs, performs EDA, and loads the data into a local SQLite database.
+4. The SQL queries in `olist_sql.sql` can be run against the generated `.db` file.
